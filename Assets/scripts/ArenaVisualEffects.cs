@@ -5,9 +5,9 @@ public static class ArenaVisualEffects
     public static void SpawnBurst(Vector3 position, Color color, float size = 1f, int particleCount = 18)
     {
         GameObject effect = new GameObject("Tactical Impact FX");
+        effect.SetActive(false);
         effect.transform.position = position;
         ParticleSystem particles = effect.AddComponent<ParticleSystem>();
-        particles.enabled = false;
         ParticleSystem.MainModule main = particles.main;
         main.playOnAwake = false;
         main.duration = 0.12f;
@@ -31,7 +31,7 @@ public static class ArenaVisualEffects
         ParticleSystem.ShapeModule shape = particles.shape;
         shape.shapeType = ParticleSystemShapeType.Sphere;
         shape.radius = 0.12f * size;
-        particles.enabled = true;
+        effect.SetActive(true);
         particles.Play();
     }
 
